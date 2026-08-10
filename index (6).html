@@ -1,0 +1,1126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Umair Asad | Data Preparation &amp; Reporting Portfolio</title>
+<meta name="description" content="Umair Asad — Data analyst portfolio featuring MySQL, Microsoft Access, Microsoft SQL Server, Excel and Tableau projects turning raw data into business insight.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   0. RESET & BASE
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+ul { list-style: none; }
+
+button { font-family: inherit; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   1. DESIGN TOKENS
+   ========================================================================== */
+:root {
+  /* Color */
+  --bg-primary:   #0B1220;
+  --bg-secondary: #101A2E;
+  --bg-elevated:  #16223B;
+  --accent-teal:  #2DD4BF;
+  --accent-teal-dim: #1B8F80;
+  --accent-amber: #F5A623;
+  --text-primary: #E8EDF5;
+  --text-muted:   #8B98B2;
+  --border-color: rgba(139, 152, 178, 0.18);
+  --border-strong: rgba(139, 152, 178, 0.32);
+
+  /* Type */
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  /* Layout */
+  --max-width: 1180px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Spacing scale */
+  --space-3xs: 0.375rem;
+  --space-2xs: 0.625rem;
+  --space-xs:  1rem;
+  --space-sm:  1.5rem;
+  --space-md:  2.5rem;
+  --space-lg:  4.5rem;
+  --space-xl:  7rem;
+}
+
+/* ==========================================================================
+   2. GLOBAL / TYPOGRAPHY
+   ========================================================================== */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  background-image:
+    radial-gradient(circle at 18% 8%, rgba(45, 212, 191, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(245, 166, 35, 0.06), transparent 40%);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-teal);
+}
+
+.section-heading {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  margin-bottom: var(--space-xs);
+}
+
+.section-subtext {
+  color: var(--text-muted);
+  max-width: 640px;
+  margin-bottom: var(--space-md);
+  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* Visually hidden (skip link + a11y helper) */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-xs);
+  background: var(--accent-teal);
+  color: var(--bg-primary);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  z-index: 1000;
+  transition: top var(--transition);
+}
+.skip-link:focus { top: var(--space-xs); }
+
+:focus-visible {
+  outline: 2px solid var(--accent-teal);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ==========================================================================
+   3. NAVIGATION
+   ========================================================================== */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 500;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+#navbar.scrolled {
+  background-color: rgba(11, 18, 32, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.nav-inner {
+  max-width: none;
+  margin: 0 auto;
+  padding: 0.9rem clamp(1.25rem, 4vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+}
+.nav-logo .logo-dot { color: var(--accent-teal); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2.5vw, 2.25rem);
+}
+
+.nav-links a {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  min-height: 48px;
+  min-width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.4rem;
+  transition: color var(--transition);
+  white-space: nowrap;
+}
+
+.nav-links a:not(.nav-icon):hover { color: var(--text-primary); }
+
+
+@media (hover: hover) {
+  .nav-icon:hover {
+    border-color: var(--accent-teal);
+    color: var(--accent-teal) !important;
+  }
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ==========================================================================
+   4. HERO
+   ========================================================================== */
+#hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: calc(var(--space-xl) + 3rem) 0 var(--space-lg);
+  background-image:
+    linear-gradient(rgba(11,18,32,0.4), rgba(11,18,32,0.85)),
+    repeating-linear-gradient(0deg, rgba(139,152,178,0.06) 0, rgba(139,152,178,0.06) 1px, transparent 1px, transparent 42px),
+    repeating-linear-gradient(90deg, rgba(139,152,178,0.06) 0, rgba(139,152,178,0.06) 1px, transparent 1px, transparent 42px);
+  overflow: hidden;
+}
+
+.hero-inner {
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+  position: relative;
+  z-index: 2;
+}
+
+.hero-tag {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-amber);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-sm);
+  display: inline-block;
+  border: 1px solid rgba(245, 166, 35, 0.35);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(245, 166, 35, 0.06);
+}
+
+.hero-title {
+  font-size: clamp(2.6rem, 8vw, 5.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-2xs);
+}
+
+.hero-title .accent { color: var(--accent-teal); }
+
+.hero-role {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 2.4vw, 1.35rem);
+  color: var(--text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.hero-bio {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  max-width: 640px;
+  color: var(--text-primary);
+  margin-bottom: var(--space-md);
+  line-height: 1.6;
+}
+
+.hero-query {
+  font-family: var(--font-mono);
+  font-size: clamp(0.85rem, 1.6vw, 1rem);
+  background: rgba(16, 26, 46, 0.7);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--accent-teal);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.25rem;
+  max-width: 620px;
+  color: var(--accent-teal);
+  margin-bottom: var(--space-md);
+  min-height: 3.2em;
+  display: flex;
+  align-items: center;
+}
+
+.hero-query .prompt { color: var(--accent-amber); margin-right: 0.6em; }
+.hero-query .typed-text { color: var(--text-primary); }
+.hero-query .cursor {
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--accent-teal);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  bottom: var(--space-md);
+  left: clamp(1.25rem, 4vw, 2.5rem);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  z-index: 2;
+}
+
+.hero-scroll-cue .line {
+  width: 32px;
+  height: 1px;
+  background: var(--text-muted);
+  animation: pulse-line 2.2s ease-in-out infinite;
+}
+@keyframes pulse-line { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+/* ==========================================================================
+   5. MAIN WRAPPER + FADE-IN
+   ========================================================================== */
+#wrapper {
+  width: 100%;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   6. TAGS & BADGES (shared)
+   ========================================================================== */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: var(--space-xs) 0;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent-teal);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  background: rgba(45, 212, 191, 0.07);
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 2;
+}
+
+.badge-original {
+  background: rgba(245, 166, 35, 0.16);
+  border: 1px solid rgba(245, 166, 35, 0.5);
+  color: var(--accent-amber);
+}
+
+.badge-guided {
+  background: rgba(45, 212, 191, 0.14);
+  border: 1px solid rgba(45, 212, 191, 0.45);
+  color: var(--accent-teal);
+}
+
+.attribution {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: var(--space-2xs);
+}
+.attribution strong { color: var(--text-primary); font-weight: 500; }
+
+/* ==========================================================================
+   7. BUTTONS
+   ========================================================================== */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  transition: transform var(--transition), border-color var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.button-primary {
+  background: var(--accent-teal);
+  color: var(--bg-primary);
+  border-color: var(--accent-teal);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    border-color: var(--accent-teal);
+    color: var(--accent-teal);
+  }
+  .button-primary:hover {
+    background: var(--accent-teal-dim);
+    border-color: var(--accent-teal-dim);
+    color: var(--bg-primary);
+    transform: translateY(-2px);
+  }
+}
+
+/* ==========================================================================
+   8. FEATURED POST
+   ========================================================================== */
+.featured-post-section {
+  background-color: var(--bg-secondary);
+  border-top: 1px solid rgba(20, 184, 166, 0.15);
+  padding: var(--space-xl) 0;
+}
+
+.featured-post {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-secondary);
+}
+
+.featured-media {
+  position: relative;
+  min-height: 340px;
+  background: var(--bg-elevated);
+}
+
+.featured-media img {
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  object-fit: cover;
+}
+
+.featured-content {
+  padding: clamp(1.75rem, 4vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.featured-content h2 {
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  margin: 0.5rem 0 var(--space-xs);
+}
+
+.featured-content .project-desc {
+  color: var(--text-muted);
+  margin-bottom: var(--space-xs);
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   9. PROJECT GRID (.posts)
+   ========================================================================== */
+.projects-section {
+  background-color: var(--bg-primary);
+  border-top: 1px solid rgba(20, 184, 166, 0.15);
+  padding: var(--space-xl) 0;
+}
+
+.posts-intro { margin-bottom: 0; }
+
+.posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-sm);
+}
+
+.post-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+@media (hover: hover) {
+  .post-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--border-strong);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+  }
+  .post-card:hover .card-media img {
+    transform: scale(1.06);
+  }
+}
+
+.card-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-elevated);
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.post-card .card-body {
+  padding: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.post-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.post-card .project-desc {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-bottom: var(--space-xs);
+  flex: 1;
+}
+
+.card-cta { margin-top: auto; }
+
+/* ==========================================================================
+   10. FOOTER
+   ========================================================================== */
+#footer {
+  border-top: 1px solid rgba(20, 184, 166, 0.15);
+  background: var(--bg-elevated);
+  padding: var(--space-lg) 0 var(--space-md);
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.footer-col h3 {
+  font-size: 1.1rem;
+  margin-bottom: var(--space-xs);
+}
+
+.footer-col p {
+  color: var(--text-muted);
+  margin-bottom: var(--space-sm);
+  max-width: 620px;
+}
+
+.footer-contact h3 {
+  text-align: center;
+  font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+  margin-bottom: var(--space-sm);
+}
+
+.footer-contact p {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 540px;
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
+  line-height: 1.6;
+}
+
+/* Horizontal, centered contact fields row */
+.contact-fields {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--border-color);
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 130px;
+  text-align: center;
+}
+
+.contact-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-teal);
+}
+
+.contact-value {
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.contact-value-link { transition: color var(--transition); }
+
+@media (hover: hover) {
+  .contact-value-link:hover { color: var(--accent-teal); }
+}
+
+.contact-social-icons {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.social-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  transition: border-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+@media (hover: hover) {
+  .social-icon:hover {
+    border-color: var(--accent-teal);
+    color: var(--accent-teal);
+    transform: translateY(-3px);
+  }
+}
+
+.footer-bottom {
+  max-width: var(--max-width);
+  margin: var(--space-lg) auto 0;
+  padding: var(--space-sm) clamp(1.25rem, 4vw, 2.5rem) 0;
+  border-top: 1px solid var(--border-color);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   11. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 860px) {
+  .featured-post {
+    grid-template-columns: 1fr;
+  }
+  .featured-media { min-height: 240px; }
+  .featured-media img { min-height: 240px; }
+}
+
+@media (max-width: 720px) {
+  .nav-toggle { display: flex; }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100svh;
+    width: min(78vw, 320px);
+    background: var(--bg-secondary);
+    border-left: 1px solid var(--border-color);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.25rem;
+    padding: 5.5rem 1.5rem 2rem;
+    transform: translateX(100%);
+    transition: transform var(--transition);
+    z-index: 400;
+  }
+
+  .nav-links.is-open { transform: translateX(0); }
+
+  .nav-links a {
+    width: 100%;
+    justify-content: flex-start;
+    font-size: 1.05rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+
+  .nav-scrim {
+    position: fixed;
+    inset: 0;
+    background: rgba(11,18,32,0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition);
+    z-index: 350;
+  }
+  .nav-scrim.is-open { opacity: 1; pointer-events: auto; }
+}
+
+@media (max-width: 520px) {
+  .hero-cta-row .button { width: 100%; }
+  .posts { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<a href="#wrapper" class="skip-link">Skip to content</a>
+
+<!-- ==========================================================================
+     NAVIGATION
+     ========================================================================== -->
+<nav id="navbar" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">Umair<span class="logo-dot">.</span></a>
+
+    <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div id="nav-links" class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#featured-post">Featured</a>
+      <a href="#projects">Projects</a>
+      <a href="#footer">Contact</a>
+    </div>
+  </div>
+</nav>
+<div id="nav-scrim" class="nav-scrim"></div>
+
+<!-- ==========================================================================
+     HERO
+     ========================================================================== -->
+<header id="hero">
+  <div class="hero-inner">
+    <span class="hero-tag">Data Preparation &amp; Reporting</span>
+    <h1 class="hero-title">Umair <span class="accent">Asad</span></h1>
+    <p class="hero-role">Data Preparation • Data Management • Reporting</p>
+    <p class="hero-bio">
+      Detail-oriented and reliable data professional specializing in data preparation, data management, and reporting. 
+      I keep spreadsheets and databases clean and accurate, resolve record discrepancies, and turn raw data into 
+      clear daily, weekly, and monthly reports using Excel, SQL, and Power BI.
+    </p>
+
+    <div class="hero-query" aria-hidden="true">
+      <span class="prompt">SELECT</span><span id="typed-query" class="typed-text"></span><span class="cursor">▌</span>
+    </div>
+
+    <div class="hero-cta-row">
+      <a href="#featured-post" class="button button-primary">View My Work</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-cue">
+    <span class="line"></span>
+    <span>Scroll</span>
+  </div>
+</header>
+
+<!-- ==========================================================================
+     MAIN WRAPPER
+     ========================================================================== -->
+<main id="wrapper">
+
+  <!-- FEATURED / FLAGSHIP PROJECT --> <!-- Project#1 -->
+  <section id="featured-post" class="featured-post-section reveal" aria-labelledby="featured-title">
+    <div class="container">
+      <div class="featured-post">
+        <div class="featured-media">
+          <span class="badge badge-original">SELF-DIRECTED BUILD</span>
+          <img
+            src="successful-hospital-dbms-implementation.png"
+            alt="Conceptual diagram representing the hospital patient records relational database built in Microsoft Access">
+        </div>
+        <div class="featured-content">
+          <p class="eyebrow">Flagship Build</p>
+          <h2 id="featured-title">Spreadsheet to Database Migration</h2>
+          <p class="project-desc">
+            Excel couldn't keep up with a growing hospital's patient records — duplicate
+            entries, broken lookups, and no real way to enforce data integrity. I redesigned
+            the entire system as a normalized relational database in Microsoft Access,
+            replacing spreadsheet chaos with structured tables, enforced relationships, and
+            reliable queries that clinical staff can actually trust.
+          </p>
+          <ul class="tag-list">
+            <li class="tag">Microsoft Access</li>
+            <li class="tag">Relational Database Design</li>
+            <li class="tag">Data Migration</li>
+            <li class="tag">Data Integrity</li>
+          </ul>
+          <div class="card-cta">
+            <!-- INSERT YOUR GITHUB REPO LINK FOR "Spreadsheet to Database Migration" HERE (Replace '#' with your actual URL) -->
+            <a class="button button-primary" href="https://github.com/iam-umairasad/spreadsheet-to-database-migration" target="_blank" rel="noopener noreferrer">View Project →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT GRID -->
+  <section id="projects" class="projects-section reveal" aria-labelledby="projects-heading">
+    <div class="container">
+      <h2 id="projects-heading" class="section-heading reveal">More Projects</h2>
+      <p class="section-subtext reveal">
+        Guided builds and independent work spanning data cleaning, business intelligence,
+        visualization, and predictive modeling.
+      </p>
+
+      <div class="posts">
+
+      <!-- PROJECT 2 -->
+      <article class="post-card reveal">
+        <div class="card-media">
+          <span class="badge badge-guided">Guided Build</span>
+          <img
+            src="powerquery-etl-workflow.png"
+            alt="ETL workflow diagram illustrating the data extraction, cleaning, and transformation stages of the Power Query sales pipeline">
+        </div>
+        <div class="card-body">
+          <h3>Power Query Retail Sales Data Cleaning &amp; ETL Pipeline</h3>
+          <p class="project-desc">
+            Raw sales exports rarely arrive ready to analyze — inconsistent formats,
+            duplicate rows, and no single clean table to report from. I used Excel
+            Power Query to connect, filter, clean, transform, and combine the data
+            through a structured six-phase pipeline, turning scattered exports into
+            one reliable dataset. Based on a project by Data With Baraa.
+          </p>
+          <ul class="tag-list">
+            <li class="tag">Excel Power Query</li>
+            <li class="tag">Data Cleaning</li>
+            <li class="tag">ETL Pipeline</li>
+          </ul>
+          <div class="card-cta">
+            <!-- INSERT YOUR GITHUB REPO LINK FOR "Retail Sales Data Cleaning & ETL Pipeline" HERE (Replace '#' with your actual URL) -->
+            <a class="button" href="https://github.com/iam-umairasad/powerquery-sales-data-cleaning-etl" target="_blank" rel="noopener noreferrer">View Project →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 3 -->
+      <article class="post-card reveal">
+        <div class="card-media">
+          <span class="badge badge-guided">Guided Build</span>
+          <img
+            src="global-layoffs-data-cleaning.png"
+            alt="Placeholder graphic representing the global layoffs data cleaning project in MySQL">
+        </div>
+        <div class="card-body">
+          <h3>Global Layoffs Data Cleaning</h3>
+          <p class="project-desc">
+            Raw, duplicate-riddled layoff records from thousands of companies (2020–2023)
+            stood between analysts and any real insight. I standardized formats, removed
+            duplicates, fixed null values, and restructured the dataset in MySQL so it's
+            ready for accurate trend analysis. Based on a project by AlexTheAnalyst.
+          </p>
+          <ul class="tag-list">
+            <li class="tag">MySQL</li>
+            <li class="tag">Data Cleaning</li>
+            <li class="tag">SQL</li>
+          </ul>
+          <div class="card-cta">
+            <!-- INSERT YOUR GITHUB REPO LINK FOR "Global Layoffs Data Cleaning" HERE (Replace '#' with your actual URL) -->
+            <a class="button" href="https://github.com/iam-umairasad/global-layoffs-MySQL-data-cleaning" target="_blank" rel="noopener noreferrer">View Project →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 4 -->
+      <article class="post-card reveal">
+        <div class="card-media">
+          <span class="badge badge-guided">Guided Build</span>
+          <img
+            src="retail-sales-sql-analysis.png"
+            alt="Placeholder graphic representing SQL-based retail sales business insights analysis">
+        </div>
+        <div class="card-body">
+          <h3>Retail Sales Business Insights</h3>
+          <p class="project-desc">
+            A retail dataset full of transactions is only as valuable as the questions it can answer. 
+            I built a full SQL analytics pipeline — from database exploration through ranking, 
+            cumulative, and segmentation analysis — to surface top customers, best-selling products, 
+            and monthly growth trends. Based on a project by Data With Baraa.
+          </p>
+          <ul class="tag-list">
+            <li class="tag">SQL Server</li>
+            <li class="tag">T-SQL</li>
+            <li class="tag">Window Functions</li>
+          </ul>
+          <div class="card-cta">
+            <!-- INSERT YOUR GITHUB REPO LINK FOR "Retail Sales Business Insights" HERE (Replace '#' with your actual URL) -->
+            <a class="button" href="https://github.com/iam-umairasad/retail_sales_microsoft_sql_server_analytics" target="_blank" rel="noopener noreferrer">View Project →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 5 -->
+      <article class="post-card reveal">
+        <div class="card-media">
+          <span class="badge badge-guided">Guided Build</span>
+          <img
+            src="retail-sales-data-visualization.png"
+            alt="Placeholder graphic representing the interactive Tableau retail sales dashboard">
+        </div>
+        <div class="card-body">
+          <h3>Tableau Sales and Customer Dashboard</h3>
+          <p class="project-desc">
+            Numbers in a spreadsheet don't move decision-makers — a dashboard does. I
+            designed an interactive Tableau dashboard from retail sales data, turning
+            raw figures into scannable KPIs, regional trend maps, and executive-ready
+            visual performance metrics. Based on a project framework by Data With Baraa.
+          </p>
+          <ul class="tag-list">
+            <li class="tag">Tableau</li>
+            <li class="tag">Data Visualization</li>
+            <li class="tag">KPI Dashboards</li>
+          </ul>
+          <div class="card-cta">
+            <!-- INSERT YOUR GITHUB REPO LINK FOR "Tableau Sales and Customer Dashboard" HERE (Replace '#' with your actual URL) -->
+            <a class="button" href="https://github.com/iam-umairasad/tableau-sales-and-customer-dashboard" target="_blank" rel="noopener noreferrer">View Project →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==========================================================================
+     FOOTER
+     ========================================================================== -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-col footer-contact">
+      <h3>Let's Connect</h3>
+      <p>
+        Open to data preparation, data management, and reporting-focused roles — bringing the same 
+        accuracy, reliability, and attention to detail to every spreadsheet, database, and report I touch. 
+        For contact details and the full picture of my background, please view my CV/Resume.
+      </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; <span id="year"></span> Umair Asad. Built with dedication, data, and a lot of debugging.</p>
+    <p>Wah Cantt, Pakistan</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Sticky nav background on scroll ---- */
+  var navbar = document.getElementById('navbar');
+  function onScroll() {
+    if (window.scrollY > 40) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---- Mobile nav toggle ---- */
+  var toggle = document.getElementById('nav-toggle');
+  var navLinks = document.getElementById('nav-links');
+  var scrim = document.getElementById('nav-scrim');
+
+  function closeMenu() {
+    navLinks.classList.remove('is-open');
+    scrim.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+  function openMenu() {
+    navLinks.classList.add('is-open');
+    scrim.classList.add('is-open');
+    toggle.setAttribute('aria-expanded', 'true');
+  }
+
+  toggle.addEventListener('click', function () {
+    var isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    isOpen ? closeMenu() : openMenu();
+  });
+  scrim.addEventListener('click', closeMenu);
+  navLinks.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', closeMenu);
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 720) closeMenu();
+  });
+
+  /* ---- Scroll-triggered fade-in reveals ---- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(function (el) { observer.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  /* ---- Hero "typed query" signature effect ---- */
+  var typedTarget = document.getElementById('typed-query');
+  var queryText = " insight FROM umair_asad WHERE noise = false;";
+
+  if (typedTarget) {
+    if (reduceMotion) {
+      typedTarget.textContent = queryText;
+    } else {
+      var i = 0;
+      function typeChar() {
+        if (i < queryText.length) {
+          typedTarget.textContent += queryText.charAt(i);
+          i++;
+          setTimeout(typeChar, 32);
+        }
+      }
+      setTimeout(typeChar, 500);
+    }
+  }
+
+  /* ---- Footer year ---- */
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+})();
+</script>
+
+</body>
+</html>
